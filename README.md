@@ -75,9 +75,13 @@ python assets/make-icons.py   # 需要 Pillow
 
 ## 部署
 
-`dist/` 是纯静态产物，可直接放到任何静态托管（Cloudflare Pages、Vercel、Netlify、GitHub Pages、对象存储）。
+线上地址：<https://ceruleancode.github.io/>（源码仓库 <https://github.com/CeruleanCode/ceruleancode.github.io>，公开）。
 
-站点链接全部以根路径 `/` 开头，因此需要部署在域名根目录下。部署时设置环境变量 `SITE_URL=https://你的域名`，构建产物才会写入 canonical、og:url 与 zh/en 的 hreflang 互指；不设置时这些标签不输出，不会出现指向错误域名的链接。
+推送 `main` 即触发 `.github/workflows/deploy.yml`：`npm ci` → `npm run build`（构建时注入 `SITE_URL=https://ceruleancode.github.io`）→ `upload-pages-artifact` → `deploy-pages`。仓库的 Pages 发布来源已设为 GitHub Actions（不是分支直出），所以不需要提交 `dist/`。
+
+`dist/` 是纯静态产物，也可以直接放到任何静态托管（Cloudflare Pages、Vercel、Netlify、对象存储）。
+
+站点链接全部以根路径 `/` 开头，因此需要部署在域名根目录下。本地部署时设置环境变量 `SITE_URL=https://你的域名`，构建产物才会写入 canonical、og:url 与 zh/en 的 hreflang 互指；不设置时这些标签不输出，不会出现指向错误域名的链接。
 
 ```bash
 SITE_URL=https://example.com npm run build
