@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import { org } from '../../data/projects';
+import { content, type Lang } from '../../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const facts = [
+  { k: t.about.factName, v: org.name },
+  { k: t.about.factLocation, v: org.location },
+  { k: t.about.factMethod, v: org.method },
+  { k: t.about.factLicense, v: t.about.factLicenseValue },
+  { k: t.about.factContact, v: org.email },
+];
+---
+
+<Base title={t.about.title} description={t.about.description} lang={lang}>
+  <section class="tile tile--dark">
+    <div class="container">
+      <div data-reveal style="max-width: 900px;">
+        <img class="about-portrait" src="/avatar.png" width="88" height="88" alt="" aria-hidden="true" />
+        <span class="eyebrow">{t.about.eyebrow}</span>
+        <h1 class="t-hero" style="margin: 20px 0 24px;">{t.about.h1a}<br />{t.about.h1b}</h1>
+        <p class="t-airy" style="color: var(--on-dark-muted); max-width: 44ch;">{t.org.description}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile">
+    <div class="container">
+      <div class="split">
+        <div data-reveal>
+          <h2 class="t-display-md">{t.about.rosterHeading}</h2>
+          <dl class="facts" style="margin-top: 28px;">
+            {facts.map((f) => (
+              <div class="fact">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="prose" data-reveal>
+          {t.about.prose.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--parchment">
+    <div class="container">
+      <div class="split" style="grid-template-columns: 1fr;">
+        <div data-reveal>
+          <h2 class="t-display-md">{t.about.contactHeading}</h2>
+          <p class="t-body" style="margin-top: 16px; color: var(--ink-80);">{t.about.contactBody}</p>
+          <div class="btn-row" style="margin-top: 28px;">
+            <a class="btn" href={`mailto:${org.email}`}>{t.about.contactMail}</a>
+            <a class="btn btn--ghost" href={org.github} target="_blank" rel="noopener">{t.about.contactGithub}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

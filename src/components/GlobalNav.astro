@@ -1,0 +1,55 @@
+---
+import { org } from '../data/projects';
+import { content, localePrefix, otherLang, type Lang } from '../i18n/content';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const t = content[lang];
+const base = localePrefix(lang);
+
+const path = Astro.url.pathname;
+const withoutLang = path === '/en' ? '/' : path.replace(/^\/en(\/|$)/, '/');
+const switchHref = `${localePrefix(otherLang(lang))}${withoutLang}`;
+
+const links = [
+  { href: `${base}/`, label: t.nav.home },
+  { href: `${base}/projects/`, label: t.nav.projects },
+  { href: `${base}/about/`, label: t.nav.about },
+];
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const isActive = (href: string) => norm(path) === norm(href);
+---
+
+<header class="global-nav">
+  <div class="global-nav__inner">
+    <a class="wordmark" href={base || '/'} aria-label={t.nav.homeLabel}>
+      <img class="wordmark__img" src="/avatar-mark.png" width="26" height="26" alt="" aria-hidden="true" />
+      <span>CeruleanCode</span>
+    </a>
+
+    <nav class="nav-links" aria-label={t.nav.home}>
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a class="lang-switch" href={switchHref} title={t.switchTitle}>{t.switchLabel}</a>
+      <a class="nav-utility" href={org.github} target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+    </nav>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label={t.nav.menu} aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" data-nav-mobile data-open="false">
+    {links.map((l) => (
+      <a href={l.href}>{l.label}</a>
+    ))}
+    <a class="lang-switch" href={switchHref} title={t.switchTitle}>{t.switchLabel}</a>
+    <a href={org.github} target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>

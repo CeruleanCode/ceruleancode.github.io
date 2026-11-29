@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { org, projects, maintained, archivedProjects, projectText } from '../../data/projects';
+import { content, localePrefix, type Lang } from '../../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const base = localePrefix(lang);
+---
+
+<Base title={t.projects.title} description={t.projects.description} lang={lang}>
+  <section class="tile">
+    <div class="container">
+      <div class="tile__head" data-reveal>
+        <div>
+          <span class="eyebrow">{t.projects.eyebrow}</span>
+          <h1 class="t-display" style="margin-top: 18px;">{t.projects.heading}</h1>
+        </div>
+        <p class="t-caption">{t.projects.captionPrefix}{projects.length}{t.projects.captionSuffix} {t.projects.internalNote}</p>
+      </div>
+
+      <div class="rows">
+        {maintained.map((p) => {
+          const pt = projectText(p, lang);
+          return (
+            <article class="row" data-reveal>
+              <div>
+                <h3>{p.name}</h3>
+                <p class="t-caption" style="margin-top: 8px; color: var(--ink-48);">{pt.tagline}</p>
+              </div>
+              <div>
+                <p>{pt.description}</p>
+                <p style="margin-top: 12px;">{pt.details}</p>
+                <div class="row__meta">
+                  {pt.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  <span class="tag">{p.language}</span>
+                  <span class="tag">{p.license}</span>
+                </div>
+              </div>
+              <a class="row__arrow" href={p.url} target="_blank" rel="noopener">GitHub ↗</a>
+            </article>
+          );
+        })}
+
+        <article class="row" data-reveal>
+          <div>
+            <h3>{t.projects.internalTitle}</h3>
+            <p class="t-caption" style="margin-top: 8px; color: var(--ink-48);">{t.projects.internalStatus}</p>
+          </div>
+          <div>
+            <p>{t.projects.internalBody}</p>
+          </div>
+          <span class="row__arrow">—</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--parchment">
+    <div class="container">
+      <div class="tile__head" data-reveal>
+        <div>
+          <h2 class="t-display">{t.projects.archivedHeading}</h2>
+        </div>
+        <p class="t-caption">{t.projects.archivedNote}</p>
+      </div>
+
+      <div class="rows">
+        {archivedProjects.map((p) => {
+          const pt = projectText(p, lang);
+          return (
+            <article class="row" data-reveal>
+              <div>
+                <h3>{p.name}</h3>
+                <p class="t-caption" style="margin-top: 8px; color: var(--ink-48);">{pt.tagline}</p>
+              </div>
+              <div>
+                <p>{pt.description}</p>
+                <p style="margin-top: 12px;">{pt.details}</p>
+                <div class="row__meta">
+                  {pt.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  <span class="tag">{p.language}</span>
+                  <span class="tag">{p.license}</span>
+                </div>
+              </div>
+              <a class="row__arrow" href={p.url} target="_blank" rel="noopener">GitHub ↗</a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--dark">
+    <div class="container container--text">
+      <div class="tile__head" data-reveal style="display:block; text-align:center;">
+        <span class="eyebrow" style="justify-content:center;">{t.projects.ctaEyebrow}</span>
+        <h2 class="t-display" style="margin-top: 18px;">{t.projects.ctaHeading}</h2>
+        <p class="t-body t-muted" style="margin: 18px auto 0; max-width: 46ch;">{t.projects.ctaBody}</p>
+        <div class="btn-row" style="justify-content:center; margin-top: 30px;">
+          <a class="btn btn--inverse" href={org.github} target="_blank" rel="noopener">{t.projects.ctaGithub}</a>
+          <a class="btn btn--ghost-inverse" href={`mailto:${org.email}`}>{t.projects.ctaMail}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

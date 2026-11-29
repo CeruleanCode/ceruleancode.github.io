@@ -1,0 +1,58 @@
+---
+import { org } from '../data/projects';
+import { content, localePrefix, type Lang } from '../i18n/content';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const t = content[lang];
+const base = localePrefix(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="wordmark" href={base || '/'}>
+          <img class="wordmark__img" src="/avatar-mark.png" width="26" height="26" alt="" aria-hidden="true" />
+          <span>CeruleanCode</span>
+        </a>
+        <p>{t.footer.brandLine}</p>
+      </div>
+
+      <div>
+        <h4>{t.footer.colProjects}</h4>
+        <ul>
+          <li><a href={`${base}/projects/`}>{t.footer.allProjects}</a></li>
+          <li><a href="https://github.com/CeruleanCode/PiliPlus-Next" target="_blank" rel="noopener">PiliPlus-Next</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>{t.footer.colOrg}</h4>
+        <ul>
+          <li><a href={`${base}/about/`}>{t.footer.aboutUs}</a></li>
+          <li><a href={org.github} target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href={`mailto:${org.email}`}>{t.footer.mail}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>{t.footer.colNotes}</h4>
+        <ul>
+          <li><a href={`${base}/projects/`}>{t.footer.license}</a></li>
+          <li><span>{t.footer.noTracker}</span></li>
+          <li><a href="https://astro.build" target="_blank" rel="noopener">{t.footer.builtWith}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© {year} CeruleanCode. {t.footer.legal}</span>
+      <span>{t.footer.legalLicense}</span>
+    </div>
+  </div>
+</footer>

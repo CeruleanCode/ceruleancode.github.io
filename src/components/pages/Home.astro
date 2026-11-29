@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import { org, projects, maintained, featured, projectText } from '../../data/projects';
+import { content, localePrefix, type Lang } from '../../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const base = localePrefix(lang);
+const fp = projectText(featured, lang);
+---
+
+<Base title={t.home.title} description={t.home.description} lang={lang}>
+  <section class="tile hero">
+    <div class="container container--text">
+      <div class="hero__inner" data-reveal>
+        <span class="eyebrow">{t.home.eyebrow}</span>
+        <h1 class="t-hero">{t.home.h1a}<br />{t.home.h1b}</h1>
+        <p>{t.org.description}</p>
+        <div class="btn-row">
+          <a class="btn" href={`${base}/projects/`}>{t.home.ctaPrimary}</a>
+          <a class="btn btn--ghost" href={org.github} target="_blank" rel="noopener">{t.home.ctaSecondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--dark">
+    <div class="container">
+      <div class="feature">
+        <div class="feature__copy" data-reveal>
+          <span class="eyebrow">{t.home.featuredEyebrow}</span>
+          <h2 class="t-display">{featured.name}</h2>
+          <p class="t-lead">{fp.tagline}</p>
+          <p class="t-body" style="margin-top: 18px;">{fp.description}</p>
+          <div class="btn-row">
+            <a class="btn btn--inverse" href={featured.url} target="_blank" rel="noopener">{t.home.featuredRepo}</a>
+            <a class="btn btn--ghost-inverse" href={`${base}/projects/`}>{t.home.featuredDetails}</a>
+          </div>
+          <dl class="meta-list">
+            <div>
+              <dt>{t.home.metaPlatforms}</dt>
+              <dd>{featured.platforms}</dd>
+            </div>
+            <div>
+              <dt>{t.home.metaLicense}</dt>
+              <dd>{featured.license}</dd>
+            </div>
+            <div>
+              <dt>{t.home.metaStack}</dt>
+              <dd>{featured.language}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mock" data-reveal aria-hidden="true">
+          <div class="mock__bar"><i></i><i></i><i></i></div>
+          <div class="mock__screen">
+            <div class="mock__glyph">精选</div>
+            <div class="mock__foot">
+              <span class="mock__line"></span>
+              <span class="mock__line mock__line--short"></span>
+            </div>
+            <div class="mock__rail"></div>
+          </div>
+          <div class="mock__side"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile">
+    <div class="container">
+      <div class="tile__head" data-reveal>
+        <div>
+          <span class="eyebrow">{t.home.projectsEyebrow}</span>
+          <h2 class="t-display" style="margin-top: 18px;">{t.home.projectsHeading}</h2>
+        </div>
+        <p class="t-caption">{t.home.projectsCaption}</p>
+      </div>
+
+      <div class="grid">
+        {maintained.map((p) => {
+          const pt = projectText(p, lang);
+          return (
+            <a class="card" href={p.url} target="_blank" rel="noopener" data-reveal>
+              <div class="card__head">
+                <h3>{p.name}</h3>
+              </div>
+              <p class="card__body">{pt.tagline}</p>
+              <p class="card__note">{pt.description}</p>
+              <div class="card__foot">
+                <span>{p.language} · {p.license}</span>
+                <span>GitHub ↗</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--parchment">
+    <div class="container">
+      <div class="split">
+        <div data-reveal>
+          <span class="eyebrow">{t.home.aboutEyebrow}</span>
+          <h2 class="t-display" style="margin-top: 18px;">{t.home.aboutHeadingA}<br />{t.home.aboutHeadingB}</h2>
+          <a class="link" href={`${base}/about/`} style="margin-top: 28px;">{t.home.aboutLink}</a>
+        </div>
+        <div class="prose" data-reveal>
+          <p>{t.home.aboutP1}</p>
+          <p>{t.home.aboutP2}</p>
+          <dl class="stats">
+            <div>
+              <dt>{t.home.statProjects}</dt>
+              <dd>{projects.length}</dd>
+            </div>
+            <div>
+              <dt>{t.home.statPlatforms}</dt>
+              <dd>{t.home.statPlatformsValue}</dd>
+            </div>
+            <div>
+              <dt>{t.home.statLicense}</dt>
+              <dd>{t.home.statLicenseValue}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--black">
+    <div class="container container--text">
+      <figure class="quote" data-reveal>
+        <blockquote>{t.home.quote}</blockquote>
+        <figcaption>{t.home.quoteCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
