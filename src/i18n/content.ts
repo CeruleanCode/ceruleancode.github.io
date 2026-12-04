@@ -69,7 +69,7 @@ const zh = {
   },
   projects: {
     title: '项目 · CeruleanCode',
-    description: 'CeruleanCode 的开源项目列表：PiliPlus-Next、两个 DeepSeek Harness 插件，以及一个已归档的项目。',
+    description: 'CeruleanCode 的开源项目列表：PiliPlus-Next 与三个 DeepSeek Harness 插件，以及一个已归档的项目。',
     eyebrow: '项目',
     heading: '全部项目',
     captionPrefix: '共 ',
@@ -180,7 +180,7 @@ const en: Dict = {
   },
   projects: {
     title: 'Projects · CeruleanCode',
-    description: 'Open-source projects by CeruleanCode: PiliPlus-Next, two DeepSeek Harness plugins, and one archived project.',
+    description: 'Open-source projects by CeruleanCode: PiliPlus-Next, three DeepSeek Harness plugins, and one archived project.',
     eyebrow: 'Projects',
     heading: 'All projects',
     captionPrefix: 'Public repositories: ',

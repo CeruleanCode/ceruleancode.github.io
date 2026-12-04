@@ -99,6 +99,29 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'dsh-backup',
+    url: 'https://github.com/CeruleanCode/dsh-backup',
+    language: 'JavaScript',
+    license: 'MIT',
+    platforms: 'Windows · macOS · Linux',
+    zh: {
+      tagline: '一键备份整个 Harness',
+      description:
+        'DeepSeek Harness 备份与恢复插件：在 Web UI 设置里新增「备份与恢复」页，把工作区、完整对话、附件、设置与记忆数据导出为一个 ZIP 备份包。',
+      details:
+        '会话文件字节级复制，不解包、不改写，任何会话格式代际都能装进同一个包，宿主升级后照常导入。恢复前先预检，再按合并或覆盖导入，记忆数据恢复后与原本一致。另带零依赖救援控制台，Harness 起不来时也能从备份包恢复。',
+      tags: ['备份', 'DSH 插件', '字节级', '零依赖'],
+    },
+    en: {
+      tagline: 'One-click backup for the whole Harness',
+      description:
+        'A backup and restore plugin for DeepSeek Harness: a Backup & Restore page in the web settings that exports workspaces, full conversations, attachments, settings and memory data into a single ZIP.',
+      details:
+        'Session files are copied byte-for-byte — never unpacked or rewritten — so every session format generation travels inside the same archive and imports cleanly after a harness upgrade. Restores run a precheck first, then merge or overwrite, and memory data comes back exactly as it was. A zero-dependency rescue console recovers from the archive even when the Harness itself will not start.',
+      tags: ['Backup', 'DSH plugin', 'Byte-exact', 'Zero deps'],
+    },
+  },
+  {
     name: 'microsoft-rewards-docker',
     url: 'https://github.com/CeruleanCode/microsoft-rewards-docker',
     language: 'JavaScript',
